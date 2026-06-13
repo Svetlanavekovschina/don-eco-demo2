@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Дон Эко-Вектор | Экотрансферы в дельте Дона</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        body {
+            background: #f0f4ef;
+            color: #1a2e1f;
+            font-size: 18px;  /* увеличен базовый шрифт */
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 16px 0;
+        }
+        .logo h1 {
+            color: #2e7d32;
+            font-size: 2rem;  /* увеличен */
+        }
+        .logo p {
+            font-size: 0.9rem;  /* увеличен */
+            color: #1976d2;
+        }
+        .role-switch {
+            display: flex;
+            gap: 10px;
+            background: #eef2e6;
+            padding: 4px;
+            border-radius: 40px;
+        }
+        .role-btn {
+            background: transparent;
+            color: #2e7d32;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 700;
+            width: auto;
+            font-size: 16px;
+        }
+        .role-btn.active-role {
+            background: #2e7d32;
+            color: white;
+        }
+        .lang-switch {
+            display: flex;
+            gap: 10px;
+        }
+        .lang-btn {
+            background: #eef2e6;
+            border: 1px solid #c8e6c9;
+            padding: 8px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+            color: #2e7d32;
+            font-size: 15px;
+        }
+        .lang-btn.active {
+            background: #2e7d32;
+            color: white;
+            border-color: #2e7d32;
+        }
+        .section {
+            margin: 48px 0;
+        }
+        .section-title {
+            font-size: 2rem;  /* увеличен */
+            margin-bottom: 24px;
+            border-left: 5px solid #2e7d32;
+            padding-left: 20px;
+        }
+        .map-container {
+            background: #2c5a2a;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+        .real-map {
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Don_River_Map.png/1200px-Don_River_Map.png');
+            background-size: cover;
+            background-position: center;
+            height: 420px;
+            position: relative;
+            border-bottom: 3px solid #ffd966;
+        }
+        .map-marker {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            text-align: center;
+        }
+        .marker-label {
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            margin-top: 22px;
+        }
+        .search-bar {
+            display: flex;
+            gap: 12px;
+            padding: 16px 20px;
+            background: white;
+        }
+        .search-bar input {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 40px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+        }
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+            padding: 16px 20px 24px;
+            background: white;
+        }
+        .quick-card {
+            background: #eef2e6;
+            text-align: center;
+            padding: 14px 8px;
+            border-radius: 24px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 16px;
+            color: #1a4d1f;
+        }
+        .quick-card:hover { background: #c8e6c9; transform: translateY(-2px); }
+        @media (max-width: 700px) { .quick-links { grid-template-columns: repeat(3, 1fr); } }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            cursor: pointer;
+        }
+        .card h3 { 
+            color: #2e7d32; 
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .price { 
+            font-weight: bold; 
+            font-size: 1.6rem; 
+            color: #1976d2; 
+            margin: 15px 0; 
+        }
+        button, .btn {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 16px;
+        }
+        .booking-step, .tourist-form, .about-card, .provider-card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .booking-step h3 {
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+            color: #2e7d32;
+        }
+        input, select, textarea {
+            padding: 14px;
+            border-radius: 30px;
+            border: 1px solid #ccc;
+            width: 100%;
+            margin: 8px 0;
+            font-size: 16px;
+        }
+        label {
+            font-weight: 600;
+            font-size: 15px;
+            margin-top: 8px;
+            display: block;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .profile-card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .avatar {
+            background: #c8e6c9;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+        .profile-header div h3 {
+            font-size: 1.3rem;
+        }
+        .points-badge {
+            margin-left: auto;
+            background: #ffd966;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .booking-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 1rem;
+        }
+        .offline-card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        .offline-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+        .offline-stats {
+            background: #f4f9f4;
+            border-radius: 20px;
+            padding: 16px;
+            margin: 15px 0;
+        }
+        .places-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+            font-size: 1rem;
+        }
+        .saved-route {
+            background: #f9f2e0;
+            padding: 12px;
+            border-radius: 16px;
+            margin: 12px 0;
+            font-size: 1rem;
+        }
+        .stat-card {
+            background: #e8f0e8;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+        }
+        .stat-card h3 {
+            font-size: 1.8rem;
+            color: #2e7d32;
+        }
+        .service-item {
+            border: 1px solid #ddd;
+            border-radius: 16px;
+            padding: 16px;
+            margin: 12px 0;
+            font-size: 1rem;
+        }
+        footer {
+            background: #1a2e1f;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            font-size: 1rem;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            padding: 28px;
+            border-radius: 28px;
+            font-size: 1.1rem;
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            background: #eef2e6;
+            color: #2e7d32;
+            width: auto;
+            padding: 10px 24px;
+            font-size: 16px;
+        }
+        .nav-btn.active-nav {
+            background: #2e7d32;
+            color: white;
+        }
+        .hidden-section { display: none; }
+        .water-transfer-card {
+            background: linear-gradient(135deg, #ffffff 0%, #e0f2e0 100%);
+            border: 2px solid #2e7d32;
+            border-radius: 32px;
+            padding: 28px;
+        }
+        .water-transfer-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: 15px 0;
+        }
+        .radio-group label {
+            font-size: 1rem;
+            font-weight: normal;
+        }
+        .tariff-card {
+            border: 2px solid #2e7d32;
+            border-radius: 20px;
+            padding: 18px;
+            margin: 12px 0;
+            font-size: 1rem;
+        }
+        .water-price-block {
+            background: #2e7d32;
+            color: white;
+            border-radius: 28px;
+            padding: 20px;
+            text-align: center;
+            margin: 25px 0 20px;
+        }
+        .water-price-block div:first-child {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        @media (max-width: 700px) { .dashboard-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo"><h1>🌿 Дон Эко-Вектор</h1><p>Экотрансферы и маршруты в дельте Дона</p></div>
+        <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+            <div class="role-switch">
+                <button class="role-btn active-role" data-role="tourist">👤 Турист</button>
+                <button class="role-btn" data-role="provider">🏪 Поставщик услуг</button>
+            </div>
+            <div class="lang-switch">
+                <button class="lang-btn active" data-lang="ru">Русский</button>
+                <button class="lang-btn" data-lang="en">En</button>
+                <button class="lang-btn" data-lang="zh">中文</button>
+                <button class="lang-btn" data-lang="ar">عربي</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <!-- РЕЖИМ ТУРИСТА -->
+    <div id="touristMode">
+        <div class="nav-buttons">
+            <button class="nav-btn active-nav" data-section="main">Главная</button>
+            <button class="nav-btn" data-section="water">🚤 Водный трансфер</button>
+            <button class="nav-btn" data-section="about">ℹ️ О нас</button>
+        </div>
+
+        <!-- ГЛАВНЫЙ ЭКРАН ТУРИСТА -->
+        <div id="mainSection">
+            <div class="section">
+                <div class="map-container">
+                    <div class="real-map">
+                        <div class="map-marker" style="left: 10%; top: 15%;"><span style="font-size: 24px;">🏙️</span><div class="marker-label">Ростов-на-Дону</div></div>
+                        <div class="map-marker" style="left: 18%; top: 48%;"><span style="font-size: 22px;">🏘️</span><div class="marker-label">Старочеркасская</div></div>
+                        <div class="map-marker" style="left: 35%; top: 35%;"><span style="font-size: 22px;">🏘️</span><div class="marker-label">Багаевская</div></div>
+                        <div class="map-marker" style="left: 42%; top: 32%;"><span style="font-size: 22px;">🏘️</span><div class="marker-label">Пухляковская</div></div>
+                        <div class="map-marker" style="left: 68%; top: 42%;"><span style="font-size: 22px;">🏘️</span><div class="marker-label">Романовская</div></div>
+                        <div class="map-marker" style="left: 82%; top: 58%;"><span style="font-size: 22px;">🏘️</span><div class="marker-label">Елизаветинская</div></div>
+                        <div class="map-marker" style="left: 32%; top: 72%;"><span style="font-size: 24px;">🏙️</span><div class="marker-label">Азов</div></div>
+                        <div class="map-marker" style="left: 22%; top: 78%;"><span style="font-size: 24px;">🏙️</span><div class="marker-label">Таганрог</div></div>
+                        <div class="map-marker" style="left: 55%; top: 38%;"><span style="font-size: 24px;">🏕️</span><div class="marker-label">Эко-комплекс</div></div>
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Поиск маршрута или места...">
+                        <button id="searchBtn" style="width: auto; padding: 0 28px;">🔍 Найти</button>
+                    </div>
+                    <div class="quick-links">
+                        <div class="quick-card">🌲 Эко-тропы</div>
+                        <div class="quick-card">🏰 Казачьи станицы</div>
+                        <div class="quick-card">🍷 Гастрономия</div>
+                        <div class="quick-card">🎨 Мастер-классы</div>
+                        <div class="quick-card" data-section="water">🚤 Водный трансфер</div>
+                        <div class="quick-card">🏨 Отели и базы</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section"><h2 class="section-title">Каталог маршрутов</h2><div class="cards-grid" id="routesContainer"></div></div>
+
+            <div class="section"><h2 class="section-title">📋 Бронирование под ключ</h2>
+                <div class="booking-step"><h3>Шаг 1. Трансфер от Ж/Д вокзала</h3>
+                    <select id="destination">
+                        <option value="1200">Старочеркасская (1200₽)</option><option value="1500">Азов (1500₽)</option>
+                        <option value="1800">Таганрог (1800₽)</option><option value="2000">Пухляковская (2000₽)</option>
+                        <option value="1900">Романовская (1900₽)</option><option value="1700">Елизаветинская (1700₽)</option>
+                        <option value="1400">Багаевская (1400₽)</option>
+                    </select>
+                    <input type="number" id="passengers" min="1" max="10" value="1" placeholder="Кол-во пассажиров">
+                </div>
+                <div class="booking-step"><h3>Шаг 2. Выбор маршрута + опции</h3>
+                    <p><strong id="selectedRouteName" style="font-size: 1.1rem;">— не выбран —</strong></p>
+                    <label><input type="checkbox" id="guideOpt"> Гид-переводчик (+1000₽)</label>
+                    <label><input type="checkbox" id="lunchOpt"> Обед (+800₽)</label>
+                </div>
+                <div class="booking-step"><h3>Шаг 3. Обратный трансфер</h3>
+                    <label><input type="checkbox" id="returnTransfer"> Нужен обратный трансфер (+ стоимость шага 1)</label>
+                </div>
+                <div class="booking-step"><h3>Шаг 4. Размещение</h3>
+                    <select id="baseSelect">
+                        <option value="2500">🏕️ База «Тихий Дон» — 2500₽/сутки</option>
+                        <option value="3800">🌿 Эко-дом «Раздолье» — 3800₽/сутки</option>
+                        <option value="3100">🏘️ Казачья заимка — 3100₽/сутки</option>
+                    </select>
+                    <input type="number" id="nights" min="1" max="7" value="1" placeholder="Количество ночей">
+                </div>
+                <div class="tourist-form"><h3>Контактные данные туриста</h3>
+                    <input type="text" id="touristName" placeholder="Имя и фамилия">
+                    <input type="tel" id="touristPhone" placeholder="Телефон">
+                    <input type="email" id="touristEmail" placeholder="Email">
+                </div>
+                <button id="bookBtn">✅ Забронировать</button>
+                <div id="totalDisplay" style="margin-top: 15px; font-weight: bold; background:#e8f0e8; padding: 12px; border-radius: 30px; font-size: 1.1rem;"></div>
+            </div>
+
+            <div class="section dashboard-grid">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="avatar">👤</div>
+                        <div><h3>Алексей</h3><p>Исследователь 2 уровня</p></div>
+                        <div class="points-badge" id="pointsDisplay">1250 баллов</div>
+                    </div>
+                    <button id="exchangePointsBtn" style="background:#ffb74d; margin-bottom: 20px;">🔄 Обменять на скидку</button>
+                    <h3>Мои бронирования</h3>
+                    <div id="bookingsHistory">
+                        <div class="booking-item"><span>📌 Казачья застава</span><span>25 апр 2026 ✔️</span></div>
+                    </div>
+                    <h3>🏆 Челленджи</h3>
+                    <div class="booking-item"><span>🏅 Исследователь дельты</span><span>0/5 маршрутов</span></div>
+                    <div class="booking-item"><span>⭐ Знаток казачьей культуры</span><span>0/3 станиц</span></div>
+                    <h3>⭐ Избранные маршруты</h3>
+                    <div style="padding: 8px 0;">⭐ Виноградники Придонья — от 4 500 ₽</div>
+                </div>
+                <div class="offline-card">
+                    <h3>📴 Офлайн-режим активирован</h3>
+                    <p>Вы в режиме офлайн. Загруженные маршруты доступны.</p>
+                    <div class="offline-stats">
+                        <strong>🗺️ Карта дельты Дона (сохранена)</strong>
+                        <div class="places-list">
+                            <div>• Старочеркасская</div><div>• Семикаракорская</div>
+                            <div>• Багаевская</div><div>• Романовская</div>
+                            <div>• Елизаветинская</div><div>• Ростов-на-Дону</div>
+                            <div>• Азов</div><div>• Пухляковская</div>
+                        </div>
+                    </div>
+                    <button id="refreshOfflineBtn" style="margin-top: 15px;">🔄 Обновить маршруты</button>
+                    <button id="emergencyBtn" style="margin-top: 10px; background:#d32f2f;">🆘 Экстренная связь</button>
+                    <button id="pushDemoBtn" style="margin-top: 10px; background:#1976d2;">🔔 Демо push-уведомления</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ВОДНЫЙ ТРАНСФЕР -->
+        <div id="waterSection" class="hidden-section">
+            <div class="section">
+                <div class="water-transfer-card">
+                    <h2>🚤 Водный трансфер</h2>
+                    <label>Точка отправления</label>
+                    <select id="waterFrom"><option>Азов</option><option>Ростов-на-Дону</option><option>Старочеркасская</option><option>Пухляковская</option><option>Романовская</option></select>
+                    <label>Точка прибытия</label>
+                    <select id="waterTo"><option>Багаевская</option><option>Старочеркасская</option><option>Пухляковская</option><option>Романовская</option><option>Азов</option></select>
+                    <label>Дата</label><input type="date" id="waterDate">
+                    <label>Количество пассажиров</label><input type="number" id="waterPassengers" min="1" max="20" value="1">
+                    <div class="radio-group"><label>Тип судна</label>
+                        <label><input type="radio" name="boatType" value="Электрокатер"> ⚡ Электрокатер</label>
+                        <label><input type="radio" name="boatType" value="Байдарка"> 🛶 Байдарка</label>
+                        <label><input type="radio" name="boatType" value="Сап"> 🏄 Сап</label>
+                        <label><input type="radio" name="boatType" value="Скоростной катер"> 🚤 Скоростной катер</label>
+                        <label><input type="radio" name="boatType" value="Катамаран" checked> ⛵ Катамаран</label>
+                    </div>
+                    <label><input type="checkbox" id="waterGuide"> 👨‍🏫 Нужен гид</label>
+                    <label><input type="checkbox" id="waterReturn"> 🔄 Обратный трансфер (+ 1200 ₽)</label>
+                    <div class="water-price-block"><div>💰 от 3 000 ₽/час</div><div>Окончательная стоимость зависит от маршрута и типа судна</div></div>
+                    <button id="waterBookBtn">Забронировать</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- О НАС -->
+        <div id="aboutSection" class="hidden-section">
+            <div class="section"><div class="about-card"><h1 style="color:#2e7d32; font-size: 2rem;">🌿 Дон Эко-Вектор</h1><p style="font-size: 1.2rem;">Путешествия по дельте Дона</p><p>Цифровая платформа для путешествий по дельте Дона. Помогаем туристам легко планировать маршруты, бронировать трансферы.</p><hr><h3>Наши преимущества</h3>
+            <div style="font-size: 1rem;">🔑 Полная логистика под ключ</div><div>📴 Офлайн-карты</div><div>🌍 Мультиязычность (4 языка)</div><div>🛡️ Безопасность</div><div>🏪 Удобный кабинет поставщика</div><hr><h3>Контакты</h3><p>📧 info@donevector.ru</p><p>📞 +7 (800) 555-35-35</p></div></div>
+        </div>
+    </div>
+
+    <!-- РЕЖИМ ПОСТАВЩИКА УСЛУГ -->
+    <div id="providerMode" class="hidden-section">
+        <div class="section">
+            <div class="provider-card">
+                <h2>🏪 Кабинет поставщика услуг</h2>
+                <p><strong>ИП Вековщина С.Н.</strong> (зарегистрирован 15.01.2026)</p>
+                <div class="dashboard-grid" style="margin-top: 20px;">
+                    <div class="stat-card"><h3>📊 127</h3><p>просмотров услуг</p></div>
+                    <div class="stat-card"><h3>✅ 8</h3><p>бронирований</p></div>
+                    <div class="stat-card"><h3>⭐ 4.9</h3><p>средний рейтинг</p></div>
+                </div>
+                
+                <h3>💰 Тарифы платформы</h3>
+                <div class="tariff-card"><strong>🆓 Бесплатный тариф</strong><br>• Регистрация и базовая версия кабинета<br>• До 3 услуг<br>• Комиссия платформы 12%</div>
+                <div class="tariff-card" style="background:#e8f0e8;"><strong>⭐ Расширенный (500 ₽/мес)</strong><br>• Неограниченное кол-во услуг<br>• Приоритетное размещение в каталоге<br>• Аналитика спроса<br>• Обучение работе с платформой<br>• Комиссия платформы 12%</div>
+                
+                <h3>📋 Мои услуги</h3>
+                <div class="service-item">
+                    <strong>🛶 Прокат байдарок</strong><br>Цена: 800 ₽/час | Доступность: ежедневно<br>
+                    <button style="background:#1976d2; margin-top: 8px;" onclick="alert('Редактирование услуги (демо)')">✏️ Редактировать</button>
+                </div>
+                <div class="service-item">
+                    <strong>🚤 Экскурсия «Казачья застава»</strong><br>Цена: 3500 ₽ | Доступность: сб-вс<br>
+                    <button style="background:#1976d2; margin-top: 8px;" onclick="alert('Редактирование услуги (демо)')">✏️ Редактировать</button>
+                </div>
+                <button style="background:#ffb74d; color:#1a2e1f; margin-top: 10px;" onclick="alert('Форма добавления новой услуги (демо)')">➕ Добавить новую услугу</button>
+                
+                <h3 style="margin-top: 24px;">📝 Новые заявки на бронирование</h3>
+                <div class="booking-item"><span>📌 Казачья застава</span><span>Алексей П. — 25.04.2026</span><button style="width: auto; padding: 5px 15px;" onclick="alert('Заявка подтверждена (демо)')">✅ Подтвердить</button></div>
+                <div class="booking-item"><span>🛶 Прокат байдарок</span><span>Екатерина М. — 26.04.2026</span><button style="width: auto; padding: 5px 15px;" onclick="alert('Заявка подтверждена (демо)')">✅ Подтвердить</button></div>
+                
+                <h3 style="margin-top: 24px;">📈 Статистика (расширенный тариф)</h3>
+                <div>Пик спроса: выходные дни (июнь-август)</div>
+                <div>Самые популярные направления: Старочеркасская, Пухляковская</div>
+                <div><strong>Средний чек: 3 500 ₽</strong></div>
+            </div>
+        </div>
+    </div>
+</main>
+<footer><p>© Дон Эко-Вектор | Экотрансферы в дельте Дона | Поддержка 4 языков</p></footer>
+
+<div id="modal" class="modal"><div class="modal-content"><span id="closeModal" style="float:right;cursor:pointer">&times;</span><div id="modalBody"></div></div></div>
+
+<script>
+    // ПЕРЕКЛЮЧЕНИЕ МЕЖДУ ТУРИСТОМ И ПОСТАВЩИКОМ
+    const touristMode = document.getElementById('touristMode');
+    const providerMode = document.getElementById('providerMode');
+    const roleBtns = document.querySelectorAll('.role-btn');
+    
+    roleBtns.forEach(btn => {
+        btn.onclick = () => {
+            roleBtns.forEach(b => b.classList.remove('active-role'));
+            btn.classList.add('active-role');
+            if(btn.getAttribute('data-role') === 'tourist') {
+                touristMode.classList.remove('hidden-section');
+                providerMode.classList.add('hidden-section');
+            } else {
+                touristMode.classList.add('hidden-section');
+                providerMode.classList.remove('hidden-section');
+            }
+        };
+    });
+    
+    // НАВИГАЦИЯ ТУРИСТА
+    const mainSection = document.getElementById('mainSection');
+    const waterSection = document.getElementById('waterSection');
+    const aboutSection = document.getElementById('aboutSection');
+    const navBtns = document.querySelectorAll('.nav-btn');
+    
+    function showSection(sectionName) {
+        if(mainSection) mainSection.classList.add('hidden-section');
+        if(waterSection) waterSection.classList.add('hidden-section');
+        if(aboutSection) aboutSection.classList.add('hidden-section');
+        if(sectionName === 'main' && mainSection) mainSection.classList.remove('hidden-section');
+        if(sectionName === 'water' && waterSection) waterSection.classList.remove('hidden-section');
+        if(sectionName === 'about' && aboutSection) aboutSection.classList.remove('hidden-section');
+        navBtns.forEach(btn => {
+            if(btn.getAttribute('data-section') === sectionName) btn.classList.add('active-nav');
+            else btn.classList.remove('active-nav');
+        });
+    }
+    
+    navBtns.forEach(btn => {
+        btn.onclick = () => showSection(btn.getAttribute('data-section'));
+    });
+    
+    document.querySelectorAll('.quick-card').forEach(card => {
+        card.onclick = () => {
+            if(card.getAttribute('data-section') === 'water') showSection('water');
+            else alert(`Раздел "${card.innerText}" будет доступен в полной версии`);
+        };
+    });
+    
+    // ОСТАЛЬНАЯ ЛОГИКА
+    const routes = [{ id:0, name:"Казачья застава", price:3500 }, { id:1, name:"Винная тропа", price:4200 }, { id:2, name:"Дельта Дона на сапах", price:2800 }];
+    let selectedRoute = null;
+    let bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+    let points = parseInt(localStorage.getItem('points')) || 1250;
+    
+    function updatePointsUI() { document.getElementById('pointsDisplay').innerText = points + " баллов"; localStorage.setItem('points', points); }
+    function renderRoutes() { document.getElementById('routesContainer').innerHTML = routes.map(r => `<div class="card"><h3>${r.name}</h3><div class="price">${r.price} ₽</div><button onclick="openRouteModal(${r.id})">Подробнее</button></div>`).join(''); }
+    window.openRouteModal = (id) => {
+        const route = routes.find(r => r.id === id);
+        document.getElementById('modalBody').innerHTML = `<h3>${route.name}</h3><p>Экскурсия по дельте Дона. Длительность 4 часа.</p><button id="selectRouteBtn">✅ Выбрать маршрут</button>`;
+        document.getElementById('modal').style.display = 'flex';
+        document.getElementById('selectRouteBtn').onclick = () => { selectedRoute = route; document.getElementById('selectedRouteName').innerHTML = route.name; updateBookingTotal(); document.getElementById('modal').style.display = 'none'; };
+    };
+    function updateBookingTotal() {
+        let destPrice = parseInt(document.getElementById('destination').value) || 1200;
+        let passengers = parseInt(document.getElementById('passengers').value) || 1;
+        let transferCost = destPrice * passengers;
+        let returnCost = document.getElementById('returnTransfer').checked ? transferCost : 0;
+        let routePrice = selectedRoute ? selectedRoute.price : 0;
+        let opts = (document.getElementById('guideOpt').checked?1000:0)+(document.getElementById('lunchOpt').checked?800:0);
+        let basePrice = parseInt(document.getElementById('baseSelect').value) || 2500;
+        let nights = parseInt(document.getElementById('nights').value) || 1;
+        let total = transferCost + returnCost + (routePrice+opts) + (basePrice * nights);
+        document.getElementById('totalDisplay').innerHTML = `💰 ИТОГО: ${total} ₽`;
+        return total;
+    }
+    document.getElementById('bookBtn').onclick = () => {
+        if(!selectedRoute) { alert("Выберите маршрут из каталога!"); return; }
+        let total = updateBookingTotal();
+        let touristName = document.getElementById('touristName').value || "Гость";
+        bookings.unshift({ route: selectedRoute.name, total: total, date: new Date().toLocaleString() });
+        localStorage.setItem('bookings', JSON.stringify(bookings));
+        let earned = Math.floor(total / 100);
+        points += earned; updatePointsUI();
+        document.getElementById('bookingsHistory').innerHTML = bookings.slice(0,3).map(b => `<div class="booking-item"><span>📌 ${b.route}</span><span>${b.date.slice(0,10)} ✔️</span></div>`).join('');
+        alert(`✅ ${touristName}, забронировано!\nСумма: ${total} ₽\nКомиссия платформы (12%): ${Math.round(total*0.12)} ₽\nНачислено баллов: ${earned}`);
+    };
+    document.getElementById('exchangePointsBtn').onclick = () => {
+        if(points >= 100) { points -= 100; alert("Скидка 50₽ получена!"); updatePointsUI(); }
+        else alert("Недостаточно баллов");
+    };
+    document.getElementById('refreshOfflineBtn').onclick = () => alert("Офлайн-карта обновлена (демо)");
+    document.getElementById('emergencyBtn').onclick = () => alert("🆘 Экстренная связь: набран номер 112 (демо)");
+    document.getElementById('pushDemoBtn').onclick = () => alert("🔔 В реальной версии вы получили бы push-уведомление о новом спецпредложении");
+    document.getElementById('searchBtn').onclick = () => alert("Поиск: " + document.getElementById('searchInput').value);
+    document.getElementById('waterBookBtn').onclick = () => {
+        let boat = document.querySelector('input[name="boatType"]:checked')?.value;
+        alert(`🚤 Забронирован водный трансфер!\nОткуда: ${document.getElementById('waterFrom').value}\nКуда: ${document.getElementById('waterTo').value}\nТип судна: ${boat}\nСтоимость уточняется (от 3000₽/час)`);
+    };
+    document.querySelectorAll('.map-marker').forEach(m => m.onclick = (e) => { e.stopPropagation(); alert(`📍 ${m.querySelector('.marker-label')?.innerText || 'Объект'}`); });
+    document.getElementById('closeModal').onclick = () => document.getElementById('modal').style.display = 'none';
+    window.onclick = (e) => { if(e.target === document.getElementById('modal')) document.getElementById('modal').style.display = 'none'; };
+    
+    renderRoutes(); updateBookingTotal(); updatePointsUI();
+    document.getElementById('destination').onchange = updateBookingTotal;
+    document.getElementById('passengers').oninput = updateBookingTotal;
+    document.getElementById('returnTransfer').onchange = updateBookingTotal;
+    document.getElementById('baseSelect').onchange = updateBookingTotal;
+    document.getElementById('nights').oninput = updateBookingTotal;
+    document.getElementById('guideOpt').onchange = updateBookingTotal;
+    document.getElementById('lunchOpt').onchange = updateBookingTotal;
+</script>
+</body>
+</html>
